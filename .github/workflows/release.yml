@@ -43,7 +43,7 @@ jobs:
           node-version-file: .nvmrc
 
       - name: 📦 Setup pnpm
-        uses: pnpm/action-setup@v6.1.0
+        uses: pnpm/action-setup@v6.1.1
 
       # Ungated with RELEASE_TOKEN checked out, so no dependency install script
       # runs here; `changeset version` needs no build.
@@ -119,7 +119,7 @@ jobs:
           registry-url: 'https://registry.npmjs.org'
 
       - name: 📦 Setup pnpm
-        uses: pnpm/action-setup@v6.1.0
+        uses: pnpm/action-setup@v6.1.1
 
       - name: 📦 Install dependencies
         run: pnpm install --frozen-lockfile
