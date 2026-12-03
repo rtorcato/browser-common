@@ -35,7 +35,11 @@
     "fullscreen",
     "notifications",
     "websockets",
-    "dom"
+    "dom",
+    "claude-code",
+    "claude-code-plugin",
+    "claude-skills",
+    "agent-skills"
   ],
   "author": "Richard Torcato",
   "sideEffects": false,
