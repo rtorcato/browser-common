@@ -157,8 +157,8 @@ importers:
         specifier: ^1.63.0
         version: 1.63.0
       '@rtorcato/shared-docs':
-        specifier: ^1.19.0
-        version: 1.19.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        specifier: ^1.20.0
+        version: 1.20.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@types/react':
         specifier: ^19.3.0
         version: 19.3.0
@@ -3077,8 +3077,8 @@ packages:
       react-dom:
         optional: true
 
-  '@rtorcato/shared-docs@1.19.0':
-    resolution: {integrity: sha512-txtGrX7m/T9lEXbe8PBYargHomSIre+gy5XRs7HNgtMz9TUiBC5Gzjfe3QcwHHoTFruzCJl2hjqgCx0LEQaMrw==}
+  '@rtorcato/shared-docs@1.20.0':
+    resolution: {integrity: sha512-4deL2m3I1oFe4Zpud7iC2K4AHQOjxU4nPceXFM6y3OJLVw+P/aDWz1qoHgUqNDLqtim7F8QKKmG0rrGt7PGRkQ==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
@@ -12440,7 +12440,7 @@ snapshots:
       react: 19.3.0
       react-dom: 19.3.0(react@19.3.0)
 
-  '@rtorcato/shared-docs@1.19.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+  '@rtorcato/shared-docs@1.20.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
     optionalDependencies:
       react: 19.3.0
       react-dom: 19.3.0(react@19.3.0)
