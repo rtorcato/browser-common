@@ -61,7 +61,7 @@
 }
 
 /* ---------- Dark ---------- */
-[data-theme="dark"] {
+html[data-theme="dark"] {
 	--ifm-color-primary: #58a6ff;
 	--ifm-color-primary-dark: #3994ff;
 	--ifm-color-primary-darker: #2a8aff;
@@ -423,7 +423,7 @@ article table td:nth-child(3) code {
    slate. These explicit overrides force the navy palette even
    if a default loads after this file.
    ============================================================ */
-[data-theme="dark"] {
+html[data-theme="dark"] {
 	--ifm-background-color: #0a0e16;
 	--ifm-background-surface-color: #111824;
 	--ifm-navbar-background-color: #0a0e16;
