@@ -1,6 +1,14 @@
 import type * as Preset from '@docusaurus/preset-classic'
+import { readFileSync } from 'node:fs'
 import type { Config } from '@docusaurus/types'
-import { GITHUB_PROFILE, footerCopyright, projectFamilyItems } from '@rtorcato/shared-docs'
+import {
+	footerAbout,
+	footerCopyright,
+	GITHUB_PROFILE,
+	projectFamilyItems,
+	versionChip,
+} from '@rtorcato/shared-docs'
+import { fetchMonthlyDownloads } from '@rtorcato/shared-docs/npm'
 import { themes as prismThemes } from 'prism-react-renderer'
 import remarkBrowserSupport from './plugins/remark-browser-support.mjs'
 
@@ -10,17 +18,34 @@ import remarkBrowserSupport from './plugins/remark-browser-support.mjs'
 // sibling site cross-links to the rest.
 const PROJECT_FAMILY = projectFamilyItems()
 
-const config: Config = {
+// The published package's version, for the navbar chip and the intro's meta pills.
+const { version: PACKAGE_VERSION } = JSON.parse(
+	readFileSync(new URL('../../package.json', import.meta.url), 'utf8')
+) as { version: string }
+
+// The html-valued helpers (version chip, footer about) bypass Docusaurus's link
+// rewriting, so they need the base URL spelled out.
+const BASE_URL = '/browser-common/'
+
+const TAGLINE =
+	'Small, tree-shakeable TypeScript wrappers around 50+ browser Web APIs — each one a separate subpath export.'
+
+const config = async (): Promise<Config> => ({
 	title: 'browser-common',
-	tagline:
-		'Small, tree-shakeable TypeScript wrappers around 50+ browser Web APIs — each one a separate subpath export.',
+	tagline: TAGLINE,
 	favicon: 'img/favicon.svg',
 
 	url: 'https://docs.torcato.dev',
-	baseUrl: '/browser-common/',
+	baseUrl: BASE_URL,
 
 	organizationName: 'rtorcato',
 	projectName: 'browser-common',
+
+	// Build-time npm figure for the intro's downloads pill; null (pill hidden) on any failure.
+	customFields: {
+		version: PACKAGE_VERSION,
+		downloads: await fetchMonthlyDownloads('@rtorcato/browser-common'),
+	},
 
 	onBrokenLinks: 'warn',
 
@@ -60,6 +85,7 @@ const config: Config = {
 					// Moved from '/' to '/docs' so the marketing landing
 					// (src/pages/index.tsx) owns '/'.
 					routeBasePath: '/docs',
+					showLastUpdateTime: true,
 					editUrl: 'https://github.com/rtorcato/browser-common/edit/main/apps/docs/',
 					// Expands ::browser-support[…] markers into tables built from BCD. Runs
 					// before the defaults so the injected heading gets an anchor and a TOC entry.
@@ -139,13 +165,17 @@ const config: Config = {
 			},
 			items: [
 				{ to: '/docs', position: 'left', label: 'Docs' },
-				{ to: '/docs/modules/overview', position: 'left', label: 'Modules' },
 				{ to: '/docs/api', position: 'left', label: 'API' },
 				{
 					type: 'dropdown',
 					label: 'Projects',
 					position: 'left',
 					items: [{ label: 'All on GitHub →', href: GITHUB_PROFILE }, ...PROJECT_FAMILY],
+				},
+				{
+					type: 'html',
+					position: 'right',
+					value: versionChip(PACKAGE_VERSION, `${BASE_URL}docs/changelog`),
 				},
 				{
 					href: 'https://github.com/rtorcato/browser-common',
@@ -163,30 +193,34 @@ const config: Config = {
 			style: 'dark',
 			links: [
 				{
+					className: 'jt-footer-about',
+					items: [
+						{
+							html: footerAbout({
+								name: 'browser-common',
+								description: TAGLINE,
+								logo: `${BASE_URL}img/logo-dark.svg`,
+							}),
+						},
+					],
+				},
+				{
 					title: 'Documentation',
 					items: [
 						{ label: 'Installation', to: '/docs/guides/installation' },
 						{ label: 'The contract', to: '/docs/guides/contract' },
 						{ label: 'Browser support', to: '/docs/guides/browser-support' },
+						{ label: 'Modules', to: '/docs/modules/overview' },
 						{ label: 'API reference', to: '/docs/api' },
-					],
-				},
-				{
-					title: 'Resources',
-					items: [
-						{ label: 'GitHub', href: 'https://github.com/rtorcato/browser-common' },
-						{ label: 'npm', href: 'https://www.npmjs.com/package/@rtorcato/browser-common' },
 						{ label: 'Changelog', to: '/docs/changelog' },
 					],
 				},
 				{
-					title: 'Projects',
-					items: PROJECT_FAMILY,
-				},
-				{
-					title: 'Community',
+					// Resources and Community share a column so Projects has room for two.
+					title: 'Resources',
 					items: [
-						{ label: '@rtorcato', href: GITHUB_PROFILE },
+						{ label: 'GitHub', href: 'https://github.com/rtorcato/browser-common' },
+						{ label: 'npm', href: 'https://www.npmjs.com/package/@rtorcato/browser-common' },
 						{ label: 'Issues', href: 'https://github.com/rtorcato/browser-common/issues' },
 						{
 							label: 'Discussions',
@@ -198,6 +232,11 @@ const config: Config = {
 						},
 					],
 				},
+				{
+					title: 'Projects',
+					className: 'jt-footer-projects',
+					items: PROJECT_FAMILY,
+				},
 			],
 			copyright: footerCopyright(),
 		},
@@ -207,6 +246,6 @@ const config: Config = {
 			additionalLanguages: ['bash', 'json', 'typescript'],
 		},
 	} satisfies Preset.ThemeConfig,
-}
+})
 
 export default config

@@ -1,0 +1,57 @@
+---
+title: browser-common
+description: Small, tree-shakeable TypeScript wrappers around 52 browser Web APIs.
+sidebar_position: 0
+---
+
+import SitePills from '@site/src/components/SitePills'
+import FeatureGrid, { FeatureCard } from '@rtorcato/shared-docs/components/FeatureGrid'
+import NextSteps from '@rtorcato/shared-docs/components/NextSteps'
+
+# browser-common
+
+Small, tree-shakeable TypeScript wrappers around 52 browser Web APIs — each one a
+separate subpath export.
+
+<SitePills />
+
+<FeatureGrid>
+  <FeatureCard icon="package" title="Per-API subpath imports">
+    `import { copyToClipboard } from '@rtorcato/browser-common/clipboard'`. Bundlers tree-shake to just the bytes you use (under 1 kB brotlied per module, enforced by size-limit).
+  </FeatureCard>
+  <FeatureCard icon="shield" title="Safe-by-default contract">
+    Most modules export `is<Name>Available()` for feature detection. Operations return `null`/`false`/empty on unsupported environments; they don't throw for missing APIs (except alert, canvas, and observers, which may throw — wrap those in `try`/`catch`). Safe to import in SSR / Node.
+  </FeatureCard>
+  <FeatureCard icon="zap" title="No runtime dependencies">
+    ESM-only, `sideEffects: false`, fully typed. Nothing to install but the package itself.
+  </FeatureCard>
+  <FeatureCard icon="layers" title="52 modules covered">
+    Clipboard, geolocation, media devices, observers, storage, fullscreen, notifications, service workers, and 44 more.
+  </FeatureCard>
+</FeatureGrid>
+
+## Browser floor
+
+The bundle itself needs **Chrome 80, Edge 80, Firefox 74, Safari 13.1 and iOS
+Safari 13.4** or newer: it ships untranspiled ES2020 ESM. That is separate from
+what each Web API needs; see [Browser support](./guides/browser-support.md) and
+the table on each module page.
+
+## Quick example
+
+```ts title="clipboard.ts"
+import { isClipboardApiAvailable, copyToClipboard } from '@rtorcato/browser-common/clipboard'
+
+if (isClipboardApiAvailable()) {
+	const ok = await copyToClipboard('hello world')
+	console.log(ok) // true on success, false otherwise
+}
+```
+
+<NextSteps
+  items={[
+    { to: '/docs/guides/installation', title: 'Install it', description: 'Add the package and import a module by subpath.', icon: 'terminal' },
+    { to: '/docs/guides/contract', title: 'The contract', description: 'What every module promises: feature checks, null returns, SSR safety.', icon: 'book' },
+    { to: '/docs/api', title: 'API Reference', description: 'Every function and type, generated from the source.', icon: 'code' },
+  ]}
+/>
