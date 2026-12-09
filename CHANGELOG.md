@@ -1,5 +1,11 @@
 # @rtorcato/browser-common
 
+## 3.0.1
+
+### Patch Changes
+
+- b0819ad: Add `claude-code`, `claude-code-plugin`, `claude-skills` and `agent-skills` npm keywords, and move the agent-skill install section to the top of the README.
+
 ## 3.0.0
 
 Releases 1.2.3 to 3.0.0 were cut by semantic-release, which no longer wrote this file. Their notes are on [GitHub Releases](https://github.com/rtorcato/browser-common/releases). From the next release on, Changesets writes each entry here, above this one.

@@ -1,6 +1,6 @@
 {
   "name": "@rtorcato/browser-common",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Small, tree-shakeable TypeScript wrappers around 52 browser Web APIs — each one a separate subpath export.",
   "type": "module",
   "main": "dist/index.js",
@@ -35,7 +35,11 @@
     "fullscreen",
     "notifications",
     "websockets",
-    "dom"
+    "dom",
+    "claude-code",
+    "claude-code-plugin",
+    "claude-skills",
+    "agent-skills"
   ],
   "author": "Richard Torcato",
   "sideEffects": false,

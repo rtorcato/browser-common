@@ -21,6 +21,25 @@ Typed, ESM-only wrappers for clipboard, geolocation, media devices, storage, obs
 
 **Status:** Stable since v1.0 (2026-06). See [Releases](https://github.com/rtorcato/browser-common/releases) for release history.
 
+## Install the agent skill
+
+A skill ships with the package so AI coding tools use browser-common the way it's meant to be used.
+
+**Any agent with the [`skills`](https://www.npmjs.com/package/skills) CLI** — install it straight from GitHub, no clone, no package install:
+
+```bash
+npx skills add https://github.com/rtorcato/browser-common --skill browser-common
+```
+
+**[Claude Code](https://claude.com/claude-code)** — register the marketplace once, then install the plugin:
+
+```bash
+/plugin marketplace add rtorcato/browser-common
+/plugin install browser-common@browser-common
+```
+
+**Other tools (Cursor, Copilot, Codex)** — the package ships an [`AGENTS.md`](AGENTS.md) with the same rules; agents that read `AGENTS.md` pick it up from `node_modules`, or copy the rules into your project's agent config.
+
 ## Why this over `vueuse/core` or `usehooks-ts`?
 
 Framework-agnostic. If you're in a Vue or React app, those libraries are excellent — use them. But if your code needs to work the same way from a Node script, a service worker, a vanilla-TS module, or alongside *any* framework, `browser-common` ships unopinionated functions with no React/Vue dependency and per-subpath imports that tree-shake to bytes (under 1 kB brotlied per module, enforced by size-limit). Smaller surface, broader reach.
@@ -49,25 +68,6 @@ if (isClipboardApiAvailable()) {
 	console.log(ok) // true on success, false otherwise
 }
 ```
-
-## Use with AI
-
-A skill ships with the package so AI coding tools use browser-common the way it's meant to be used.
-
-**Any agent with the [`skills`](https://www.npmjs.com/package/skills) CLI** — install it straight from GitHub, no clone, no package install:
-
-```bash
-npx skills add https://github.com/rtorcato/browser-common --skill browser-common
-```
-
-**[Claude Code](https://claude.com/claude-code)** — register the marketplace once, then install the plugin:
-
-```bash
-/plugin marketplace add rtorcato/browser-common
-/plugin install browser-common@browser-common
-```
-
-**Other tools (Cursor, Copilot, Codex)** — the package ships an [`AGENTS.md`](AGENTS.md) with the same rules; agents that read `AGENTS.md` pick it up from `node_modules`, or copy the rules into your project's agent config.
 
 ## Modules
 
